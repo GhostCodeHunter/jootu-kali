@@ -10,9 +10,9 @@ Play: https://jootu-kali.onrender.com
 1. Everyone enters a name and the same room code, then clicks **Join game**. The first person into a new code is the host.
 2. The host sets the **number of players (3–10)**. The room accepts exactly that many.
 3. The host picks the card names: flowers, chocolates, fruits, Kerala dishes, animals, or custom names. There is one name per player.
-4. Each name has 4 cards, plus one extra card (players × 4 + 1; for 5 players that's 21 cards). The dealer shuffles, everyone else picks 4 face-down cards, and the dealer gets the last 5.
+4. Each name has exactly 4 cards (players × 4; for 4 players that's 16 cards). The dealer shuffles, everyone else picks 4 face-down cards, and the dealer gets the last 4.
 5. Everyone presses **Ready**, then the host starts the round.
-6. Whoever holds 5 cards passes one to the next player, around the table.
+6. The dealer passes one card to the next player first; whoever receives a card passes one on, around the table.
 7. The first player with **4 cards of the same name** presses **Jootu!** and wins.
 
 ## Language

@@ -188,9 +188,7 @@ function buildDeck(room) {
   for (let idx = 0; idx < names; idx++) {
     for (let c = 0; c < CARDS_EACH; c++) deck.push({ id: newId(), idx });
   }
-  // The dealer starts with one extra card so the pass loop works: an extra copy of a random name.
-  deck.push({ id: newId(), idx: crypto.randomInt(names) });
-  return secureShuffle(deck);
+  return secureShuffle(deck); // exactly players × 4 cards, no extra card
 }
 
 function startDeal(room) {
@@ -232,7 +230,7 @@ function maybeFinishPicking(room) {
   const dealer = room.players[room.dealerIndex];
   const done = room.players.every((p) => p.id === dealer.id || room.hands[p.id].length >= CARDS_EACH);
   if (!done) return;
-  room.slotOwner.forEach((owner, i) => { if (owner === null) pickSlot(room, dealer, i); }); // dealer gets the last 5
+  room.slotOwner.forEach((owner, i) => { if (owner === null) pickSlot(room, dealer, i); }); // dealer gets the last 4
   clearTimers(room);
   room.phase = 'ready';
   room.deck = [];

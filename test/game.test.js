@@ -46,7 +46,7 @@ async function playRoom(n) {
   const dealer = P.find((p) => p.id === host.state.dealerId);
   assert.ok((await call(dealer.s, 'round:spread')).ok);
   await wait(80);
-  assert.strictEqual(host.state.slots.length, n * 4 + 1, 'deck = players × 4 + 1');
+  assert.strictEqual(host.state.slots.length, n * 4, 'deck = players × 4, no extra card');
   let slot = 0;
   for (const p of P) {
     if (p === dealer) continue;
@@ -55,10 +55,10 @@ async function playRoom(n) {
   await wait(120);
   assert.strictEqual(room.phase, 'ready');
   const all = P.flatMap((p) => p.hand);
-  assert.strictEqual(all.length, n * 4 + 1);
-  assert.ok(all.every((c) => c.idx >= 0 && c.idx < n), 'only n names, no joker');
-  for (let i = 0; i < n; i++) assert.ok(all.filter((c) => c.idx === i).length >= 4);
-  P.forEach((p) => assert.strictEqual(p.hand.length, p === dealer ? 5 : 4));
+  assert.strictEqual(all.length, n * 4);
+  assert.ok(all.every((c) => c.idx >= 0 && c.idx < n), 'only n names');
+  for (let i = 0; i < n; i++) assert.strictEqual(all.filter((c) => c.idx === i).length, 4, 'exactly 4 of each name');
+  P.forEach((p) => assert.strictEqual(p.hand.length, 4, 'everyone gets exactly 4'));
 
   // Privacy: nobody ever received another player's card ids.
   for (const p of P) {
@@ -96,8 +96,8 @@ async function playRoom(n) {
   await wait(60);
   assert.strictEqual(room.phase, 'over', `${n} players: game ended`);
   const w = host.state.winner;
-  assert.ok(host.state.reveal[w.id].filter((c) => c.idx === w.idx).length >= 4);
-  console.log(`✓ ${n} players: deck ${n * 4 + 1}, won after ${w.passes} passes`);
+  assert.strictEqual(host.state.reveal[w.id].filter((c) => c.idx === w.idx).length, 4);
+  console.log(`✓ ${n} players: deck ${n * 4}, everyone 4 cards, won after ${w.passes} passes`);
   P.forEach((p) => p.s.close());
 }
 

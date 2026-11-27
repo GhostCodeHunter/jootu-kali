@@ -319,7 +319,7 @@
       : '';
     const timers = [0, 15, 20, 30, 45, 60].map((x) => `<option value="${x}" ${s.timer === x ? 'selected' : ''}>${x ? t('seconds', { n: x }) : t('no_limit')}</option>`).join('');
     wrap.innerHTML = `<div class="theme-grid" role="group">${chips}</div>${editor}
-      <h3>${t('preview')} <span class="deck-info">· ${t('deck_info', { n: s.size, c: s.size * 4 + 1 })}</span></h3>
+      <h3>${t('preview')} <span class="deck-info">· ${t('deck_info', { n: s.size, c: s.size * 4 })}</span></h3>
       <div class="preview-row">${used.map((_, i) => cardHTML({ idx: i })).join('')}</div>
       <div class="opt-row">
         <label for="opt-timer">${icon('timer')}${t('timer_label')}</label>
