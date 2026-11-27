@@ -1,18 +1,22 @@
-# ജൂട്ട് കളി 🎴
+# ജൂട്ട് കളി · Jootu Kali 🎴
 
-അഞ്ച് കൂട്ടുകാർക്ക് ഓൺലൈനായി ഒരുമിച്ച് കളിക്കാവുന്ന കേരള കാർഡ് കളി.
-A real-time 5-player card game with a Kerala look, Malayalam interface, chat and voice chat.
+A real-time Kerala card game for **3 to 10 friends**, in **Malayalam or English**, with chat and voice chat.
 
 **Created by Chumi**
 
-## കളി (How it plays)
-1. Each player enters a name and the same room code, then clicks **കളിയിൽ ചേരുക**. The first person into a new code becomes the host.
-2. The host picks the card names: flowers, chocolates, fruits, Kerala dishes, animals, or their own five names with emoji and colour.
-3. Once 5 players are in, the host starts dealing. The dealer shuffles, and the other four each pick 4 face-down cards. The dealer gets the remaining 5 (20 cards + 1 joker).
-4. Everyone presses **തയ്യാർ**, then the host starts the round.
-5. The player holding 5 cards passes one to the next player, who then holds 5 and passes one on, round the table.
-6. The first player with **4 cards of the same name** presses **ജൂട്ട്!** and wins.
-7. The joker can't be passed on the same turn it arrives (🔒). Without this rule the joker would just circle the table forever.
+Play: https://jootu-kali.onrender.com
+
+## How it plays
+1. Everyone enters a name and the same room code, then clicks **Join game**. The first person into a new code is the host.
+2. The host sets the **number of players (3–10)**. The room accepts exactly that many.
+3. The host picks the card names: flowers, chocolates, fruits, Kerala dishes, animals, or custom names. There is one name per player.
+4. Each name has 4 cards, plus one extra card (players × 4 + 1; for 5 players that's 21 cards). The dealer shuffles, everyone else picks 4 face-down cards, and the dealer gets the last 5.
+5. Everyone presses **Ready**, then the host starts the round.
+6. Whoever holds 5 cards passes one to the next player, around the table.
+7. The first player with **4 cards of the same name** presses **Jootu!** and wins.
+
+## Language
+Each player chooses **മലയാളം** or **English** at the top of any screen. Every screen, chat message, template and card name follows that player's own choice, so friends can play in different languages in the same room.
 
 ## Fairness and privacy
 - The server shuffles (with `crypto.randomInt`), deals, passes and checks every win.
@@ -21,23 +25,18 @@ A real-time 5-player card game with a Kerala look, Malayalam interface, chat and
 - Everyone's cards are revealed only after a round ends.
 
 ## Features
-- Malayalam UI and message templates; text chat; emoji reactions
-- Voice chat (WebRTC, audio only, mute button, speaking indicator)
-- Turn timer (host can set it to off, 15, 20, 30, 45 or 60 seconds). When time runs out, a card is passed automatically.
+- Text chat with ready-made messages, emoji reactions, and voice chat (WebRTC, mute button, speaking indicator)
+- Turn timer (off, 15, 20, 30, 45 or 60 seconds). When time runs out, a card is passed automatically.
 - Scoreboard across rounds; the dealer rotates each round
 - Rejoin after a refresh keeps your seat; the host can remove players
-- WhatsApp invite link; works on phones
+- Copy-link and WhatsApp invites; designed for phones first
 
 ## Run it locally
 ```bash
 npm install
 npm start        # http://localhost:3000
-npm test         # plays full rounds with 5 simulated players
+npm test         # plays full rounds with 3, 5 and 10 simulated players
 ```
 
-## Putting it online
-It needs a Node server with WebSockets, so Netlify or Vercel static hosting won't work.
-- **Render** (free): push this folder to GitHub → Render → New → Blueprint → choose the repo (`render.yaml` is included).
-- Railway, Fly.io or any VPS also work: `npm install && npm start`. The port comes from `PORT`.
-
-Voice chat needs **https** (Render gives it automatically). It connects players directly using public STUN servers. On some strict mobile or office networks it may not connect, and then a TURN server would be needed. Text chat and the game itself always work.
+## Deploying
+It needs a Node server with WebSockets (not static hosting). `render.yaml` is included for Render. Voice chat needs https and uses public STUN servers; on some strict networks it may not connect, but the game and text chat always work.

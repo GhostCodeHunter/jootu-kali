@@ -3,206 +3,202 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>ജൂട്ട് കളി — Created by Chumi</title>
-<meta name="description" content="ജൂട്ട് കളി — 5 കൂട്ടുകാർക്ക് ഓൺലൈനായി കളിക്കാവുന്ന കേരള കാർഡ് കളി" />
-<meta name="theme-color" content="#3d0710" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='10' y='6' width='36' height='50' rx='6' fill='%236b0f1a' stroke='%23d4a13a' stroke-width='3' transform='rotate(-10 28 31)'/%3E%3Crect x='18' y='8' width='36' height='50' rx='6' fill='%23fbf4e2' stroke='%23d4a13a' stroke-width='3'/%3E%3Ctext x='36' y='42' font-size='22' text-anchor='middle'%3E🌺%3C/text%3E%3C/svg%3E" />
+<title>ജൂട്ട് കളി · Jootu Kali — Created by Chumi</title>
+<meta name="description" content="ജൂട്ട് കളി — 3 മുതൽ 10 വരെ കൂട്ടുകാർക്ക് ഓൺലൈനായി കളിക്കാവുന്ന കേരള കാർഡ് കളി. A Kerala card game for 3–10 friends." />
+<meta name="theme-color" content="#0b2a20" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='8' width='34' height='48' rx='6' fill='%231d5a3f' stroke='%23d6a641' stroke-width='3' transform='rotate(-12 25 32)'/%3E%3Crect x='22' y='8' width='34' height='48' rx='6' fill='%23fbf6ea' stroke='%23d6a641' stroke-width='3'/%3E%3Ccircle cx='39' cy='32' r='9' fill='%23c0263d'/%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Baloo+Chettan+2:wght@500;700;800&family=Manjari:wght@400;700&family=Chilanka&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Chettan+2:wght@500;600;700;800&family=Manjari:wght@400;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-<div class="kasavu-band top"></div>
 
-<!-- ============ JOIN ============ -->
-<section id="screen-join" class="screen active">
+<!-- ================= JOIN ================= -->
+<section id="screen-join" class="screen active" aria-labelledby="join-title">
+  <div class="join-top">
+    <div class="lang-switch" role="group" aria-label="Language"></div>
+  </div>
   <div class="join-wrap">
     <div class="hero">
-      <svg class="vilakku" viewBox="0 0 120 200" aria-hidden="true">
+      <svg class="hero-mark" viewBox="0 0 200 150" aria-hidden="true">
         <defs>
-          <linearGradient id="brass" x1="0" x2="1"><stop offset="0" stop-color="#8a5a12"/><stop offset=".45" stop-color="#f3cf6b"/><stop offset="1" stop-color="#8a5a12"/></linearGradient>
-          <radialGradient id="flame" cx=".5" cy=".7" r=".6"><stop offset="0" stop-color="#fff6c8"/><stop offset=".5" stop-color="#ffb52e"/><stop offset="1" stop-color="#ff6a00" stop-opacity="0"/></radialGradient>
+          <linearGradient id="g-gold" x1="0" x2="1"><stop offset="0" stop-color="#a6741c"/><stop offset=".5" stop-color="#f3d68c"/><stop offset="1" stop-color="#a6741c"/></linearGradient>
+          <radialGradient id="g-flame" cx=".5" cy=".75" r=".65"><stop offset="0" stop-color="#fff7d1"/><stop offset=".55" stop-color="#ffb43a"/><stop offset="1" stop-color="#ff6a00" stop-opacity="0"/></radialGradient>
         </defs>
-        <g class="flames">
-          <ellipse cx="60" cy="22" rx="9" ry="18" fill="url(#flame)"/>
-          <ellipse cx="30" cy="58" rx="7" ry="14" fill="url(#flame)"/>
-          <ellipse cx="90" cy="58" rx="7" ry="14" fill="url(#flame)"/>
+        <g class="fan">
+          <g transform="rotate(-24 100 140)"><rect x="70" y="28" width="60" height="86" rx="9" fill="#fbf6ea" stroke="url(#g-gold)" stroke-width="3"/><circle cx="100" cy="66" r="15" fill="#c0263d" opacity=".9"/></g>
+          <g transform="rotate(-8 100 140)"><rect x="70" y="24" width="60" height="86" rx="9" fill="#fbf6ea" stroke="url(#g-gold)" stroke-width="3"/><circle cx="100" cy="62" r="15" fill="#c98a00" opacity=".9"/></g>
+          <g transform="rotate(8 100 140)"><rect x="70" y="24" width="60" height="86" rx="9" fill="#fbf6ea" stroke="url(#g-gold)" stroke-width="3"/><circle cx="100" cy="62" r="15" fill="#137a7f" opacity=".9"/></g>
+          <g transform="rotate(24 100 140)"><rect x="70" y="28" width="60" height="86" rx="9" fill="#fbf6ea" stroke="url(#g-gold)" stroke-width="3"/><circle cx="100" cy="66" r="15" fill="#5b2a86" opacity=".9"/></g>
         </g>
-        <path d="M20 72 Q60 92 100 72 L94 80 Q60 96 26 80Z" fill="url(#brass)"/>
-        <path d="M44 38 Q60 50 76 38 L72 46 Q60 54 48 46Z" fill="url(#brass)"/>
-        <rect x="56" y="44" width="8" height="110" fill="url(#brass)"/>
-        <circle cx="60" cy="110" r="8" fill="url(#brass)"/>
-        <circle cx="60" cy="130" r="6" fill="url(#brass)"/>
-        <path d="M30 186 Q60 150 90 186Z" fill="url(#brass)"/>
-        <rect x="24" y="184" width="72" height="8" rx="3" fill="url(#brass)"/>
+        <ellipse class="flame" cx="100" cy="12" rx="6" ry="12" fill="url(#g-flame)"/>
       </svg>
-      <h1 class="title">ജൂട്ട് കളി</h1>
-      <p class="subtitle">അഞ്ച് കൂട്ടുകാർ · ഇരുപത് കാർഡ് · ഒരു വിജയി</p>
-      <div class="hero-cards" aria-hidden="true">
-        <div class="mini-card" style="--c:#c0263d">🌹</div>
-        <div class="mini-card" style="--c:#5b2a86">🍫</div>
-        <div class="mini-card" style="--c:#e8a10c">🥭</div>
-        <div class="mini-card" style="--c:#5f6b73">🐘</div>
-      </div>
+      <h1 id="join-title" class="title" data-t="title"></h1>
+      <p class="tagline" data-t="tagline"></p>
     </div>
 
-    <form id="join-form" class="panel join-panel" autocomplete="off">
-      <label for="in-name">നിങ്ങളുടെ പേര്</label>
-      <input id="in-name" maxlength="16" required autocomplete="off" />
-      <label for="in-code">മുറി കോഡ്</label>
-      <div class="row">
-        <input id="in-code" maxlength="8" required autocomplete="off" />
-        <button type="button" id="btn-random" class="btn ghost small" title="പുതിയ കോഡ് ഉണ്ടാക്കുക">🎲 പുതിയ കോഡ്</button>
+    <form id="join-form" class="panel join-panel" autocomplete="off" novalidate>
+      <div class="field">
+        <label for="in-name" data-t="name_label"></label>
+        <input id="in-name" maxlength="16" required autocomplete="off" />
       </div>
-      <p class="hint">പുതിയ കോഡ് നൽകിയാൽ പുതിയ മുറി തുറക്കും, നിങ്ങൾ ഹോസ്റ്റ് ആകും. കൂട്ടുകാർ അതേ കോഡ് നൽകി ചേരണം.</p>
-      <button type="submit" id="btn-join" class="btn primary big">കളിയിൽ ചേരുക 🎴</button>
-      <p id="join-error" class="error" role="alert"></p>
-      <button type="button" class="link-btn" data-open="rules">എങ്ങനെ കളിക്കാം?</button>
+      <div class="field">
+        <label for="in-code" data-t="code_label"></label>
+        <div class="input-row">
+          <input id="in-code" maxlength="8" required autocomplete="off" inputmode="text" />
+          <button type="button" id="btn-random" class="btn secondary"><span data-icon="shuffle"></span><span data-t="new_code"></span></button>
+        </div>
+        <p class="help" data-t="join_hint"></p>
+      </div>
+      <button type="submit" id="btn-join" class="btn primary block"><span data-t="join_btn"></span><span data-icon="arrow"></span></button>
+      <p id="join-error" class="error" role="alert" aria-live="assertive"></p>
+      <button type="button" class="btn text" data-open="rules"><span data-icon="book"></span><span data-t="how_to"></span></button>
     </form>
   </div>
-  <footer class="credit">Created by <b>Chumi</b> ✦</footer>
+  <footer class="credit">Created by <b>Chumi</b></footer>
 </section>
 
-<!-- ============ LOBBY ============ -->
+<!-- ================= LOBBY ================= -->
 <section id="screen-lobby" class="screen">
   <header class="topbar">
-    <div class="brand">ജൂട്ട് കളി</div>
-    <div class="room-chip" title="മുറി കോഡ്">മുറി: <b class="room-code"></b></div>
+    <div class="brand" data-t="title"></div>
+    <button class="room-chip" id="btn-room-chip" type="button"><span data-t="room"></span> <b class="room-code"></b><span data-icon="copy"></span></button>
     <div class="top-actions">
-      <button class="icon-btn" data-open="rules" title="നിയമങ്ങൾ">📜</button>
-      <button class="icon-btn btn-leave" title="മുറി വിടുക">🚪</button>
+      <div class="lang-switch" role="group" aria-label="Language"></div>
+      <button class="icon-btn" data-open="rules" data-tip="tip_rules"><span data-icon="book"></span></button>
+      <button class="icon-btn btn-leave" data-tip="tip_leave"><span data-icon="logout"></span></button>
     </div>
   </header>
+
   <div class="lobby-grid">
     <div class="panel">
-      <h2>കളിക്കാർ <span id="lobby-count" class="pill"></span></h2>
+      <div class="panel-head">
+        <h2><span data-icon="users"></span><span data-t="players"></span></h2>
+        <span id="lobby-count" class="count-pill"></span>
+      </div>
+
+      <div class="size-row">
+        <div>
+          <div class="size-label" data-t="num_players"></div>
+          <p class="help" data-t="num_hint"></p>
+        </div>
+        <div class="stepper" role="group">
+          <button type="button" class="step-btn" id="size-minus" aria-label="−"><span data-icon="minus"></span></button>
+          <output id="size-value" aria-live="polite"></output>
+          <button type="button" class="step-btn" id="size-plus" aria-label="+"><span data-icon="plus"></span></button>
+        </div>
+      </div>
+
       <ul id="lobby-players" class="seat-list"></ul>
       <div class="share-row">
-        <button id="btn-copy" class="btn ghost small">🔗 ലിങ്ക് കോപ്പി</button>
-        <a id="btn-whatsapp" class="btn ghost small" target="_blank" rel="noopener">💬 വാട്സ്ആപ്പിൽ അയക്കുക</a>
+        <button id="btn-copy" class="btn secondary"><span data-icon="copy"></span><span data-t="copy_link"></span></button>
+        <a id="btn-whatsapp" class="btn secondary" target="_blank" rel="noopener"><span data-icon="share"></span><span data-t="whatsapp"></span></a>
       </div>
-      <p id="lobby-status" class="status-line"></p>
-      <button id="btn-deal" class="btn primary big host-only">കാർഡ് വിതരണം തുടങ്ങുക 🃏</button>
+      <p id="lobby-status" class="status-line" aria-live="polite"></p>
+      <button id="btn-deal" class="btn primary block host-only"><span data-icon="cards"></span><span data-t="deal_btn"></span></button>
     </div>
+
     <div class="panel">
-      <h2>കാർഡ് പേരുകൾ <span class="host-badge host-only">ഹോസ്റ്റ് തിരഞ്ഞെടുക്കുന്നു</span></h2>
+      <div class="panel-head">
+        <h2><span data-icon="cards"></span><span data-t="cards_title"></span></h2>
+        <span class="soft-pill guest-only" data-t="host_chooses"></span>
+      </div>
       <div id="settings"></div>
     </div>
   </div>
-  <footer class="credit">Created by <b>Chumi</b> ✦</footer>
+  <footer class="credit">Created by <b>Chumi</b></footer>
 </section>
 
-<!-- ============ GAME ============ -->
+<!-- ================= GAME ================= -->
 <section id="screen-game" class="screen">
   <header class="topbar">
-    <div class="brand">ജൂട്ട് കളി</div>
-    <div class="room-chip">മുറി: <b class="room-code"></b> · റൗണ്ട് <b id="round-no"></b></div>
+    <div class="brand" data-t="title"></div>
+    <div class="room-chip static"><span data-t="room"></span> <b class="room-code"></b> · <span data-t="round"></span> <b id="round-no"></b></div>
     <div class="top-actions">
-      <button id="btn-voice" class="icon-btn" title="വോയ്സ് ചാറ്റ്">🎙️</button>
-      <button id="btn-mute" class="icon-btn hidden" title="മൈക്ക് ഓഫ്/ഓൺ">🔊</button>
-      <button id="btn-sound" class="icon-btn" title="ശബ്ദം">🔔</button>
-      <button class="icon-btn" data-open="rules" title="നിയമങ്ങൾ">📜</button>
-      <button id="btn-chat" class="icon-btn chat-toggle" title="ചാറ്റ്">💬<span id="chat-badge" class="badge hidden"></span></button>
-      <button class="icon-btn btn-leave" title="മുറി വിടുക">🚪</button>
+      <div class="lang-switch" role="group" aria-label="Language"></div>
+      <button id="btn-voice" class="icon-btn" data-tip="tip_voice"><span data-icon="mic"></span></button>
+      <button id="btn-mute" class="icon-btn hidden" data-tip="tip_mute"><span data-icon="mic"></span></button>
+      <button id="btn-sound" class="icon-btn" data-tip="tip_sound"><span data-icon="volume"></span></button>
+      <button class="icon-btn" data-open="rules" data-tip="tip_rules"><span data-icon="book"></span></button>
+      <button id="btn-chat" class="icon-btn chat-toggle" data-tip="tip_chat"><span data-icon="chat"></span><span id="chat-badge" class="badge hidden"></span></button>
+      <button class="icon-btn btn-leave" data-tip="tip_leave"><span data-icon="logout"></span></button>
     </div>
   </header>
 
   <div class="game-layout">
     <main class="table-area">
-      <div class="table" id="table">
-        <div class="table-inner">
-          <div id="center" class="center"></div>
+      <div class="table-wrap">
+        <div class="table" id="table">
+          <div class="felt"><div id="center" class="center"></div></div>
+          <div id="seats"></div>
         </div>
-        <div id="seats"></div>
       </div>
 
-      <div class="hand-zone">
-        <div id="turn-banner" class="turn-banner"></div>
+      <div class="dock">
+        <div id="turn-banner" class="turn-banner" aria-live="polite"></div>
         <div id="hand" class="hand"></div>
-        <div class="hand-actions">
-          <button id="btn-pass" class="btn primary">പാസ് ചെയ്യുക ➡️</button>
-          <button id="btn-ready" class="btn primary">തയ്യാർ ✅</button>
-          <button id="btn-start" class="btn gold host-only">കളി തുടങ്ങുക 🥁</button>
-          <button id="btn-jootu" class="btn jootu">ജൂട്ട്! 🎉</button>
+        <div class="dock-actions">
+          <button id="btn-pass" class="btn primary"><span data-t="pass_btn"></span><span data-icon="arrow"></span></button>
+          <button id="btn-ready" class="btn primary"></button>
+          <button id="btn-start" class="btn primary host-only"><span data-t="start_btn"></span></button>
+          <button id="btn-jootu" class="btn jootu"><span data-t="jootu_btn"></span></button>
         </div>
-        <div class="reactions">
+        <div class="reactions" aria-label="Reactions">
           <button data-react="😂">😂</button><button data-react="😱">😱</button><button data-react="🔥">🔥</button>
           <button data-react="👏">👏</button><button data-react="😭">😭</button><button data-react="🙏">🙏</button>
         </div>
       </div>
     </main>
 
-    <aside id="chat-panel" class="chat-panel">
+    <aside id="chat-panel" class="chat-panel" aria-label="Chat">
       <div class="chat-head">
-        <h3>സംസാരം</h3>
-        <button id="btn-chat-close" class="icon-btn small">✕</button>
+        <h3><span data-icon="chat"></span><span data-t="chat"></span></h3>
+        <button id="btn-chat-close" class="icon-btn light" aria-label="Close"><span data-icon="x"></span></button>
       </div>
       <div id="chat-log" class="chat-log" aria-live="polite"></div>
       <div id="templates" class="templates"></div>
       <form id="chat-form" class="chat-form">
-        <input id="chat-input" maxlength="200" placeholder="ഒരു സന്ദേശം എഴുതൂ…" />
-        <button class="btn primary small" type="submit">അയക്കുക</button>
+        <input id="chat-input" maxlength="200" data-t-ph="chat_ph" />
+        <button class="btn primary icon-only" type="submit" data-tip="send"><span data-icon="send"></span></button>
       </form>
     </aside>
   </div>
 </section>
 
-<!-- ============ WIN OVERLAY ============ -->
-<div id="win-overlay" class="overlay hidden">
+<!-- ================= WIN ================= -->
+<div id="win-overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="win-title">
   <div class="petals" id="petals"></div>
-  <div class="win-card panel">
+  <div class="panel sheet">
     <div class="win-title" id="win-title"></div>
     <div class="win-sub" id="win-sub"></div>
-    <h3>എല്ലാവരുടെയും കാർഡുകൾ</h3>
+    <h3 data-t="all_cards"></h3>
     <div id="reveal" class="reveal"></div>
-    <h3>സ്കോർ ബോർഡ്</h3>
+    <h3 data-t="scoreboard"></h3>
     <ol id="scoreboard" class="scoreboard"></ol>
-    <div class="row center-row">
-      <button id="btn-next" class="btn primary host-only">അടുത്ത റൗണ്ട് 🔁</button>
-      <button id="btn-tolobby" class="btn ghost host-only">ലോബിയിലേക്ക്</button>
-      <button id="btn-closewin" class="btn ghost">ടേബിൾ കാണുക</button>
+    <div class="sheet-actions">
+      <button id="btn-next" class="btn primary host-only"><span data-t="next_round"></span></button>
+      <button id="btn-tolobby" class="btn secondary host-only"><span data-t="to_lobby"></span></button>
+      <button id="btn-closewin" class="btn secondary"><span data-t="view_table"></span></button>
     </div>
-    <p class="hint guest-only">അടുത്ത റൗണ്ട് ഹോസ്റ്റ് തുടങ്ങും…</p>
+    <p class="help guest-only center-text" data-t="host_next"></p>
   </div>
 </div>
 
-<!-- ============ RULES ============ -->
-<div id="rules" class="overlay hidden">
-  <div class="panel rules-card">
-    <h2>എങ്ങനെ കളിക്കാം 📜</h2>
-    <ol>
-      <li>പേരും മുറി കോഡും നൽകി <b>കളിയിൽ ചേരുക</b>. 5 പേർ എത്തുന്നത് വരെ കാത്തിരിക്കുക.</li>
-      <li>ഹോസ്റ്റ് കാർഡിലെ പേരുകൾ തിരഞ്ഞെടുക്കും — പൂക്കൾ, ചോക്ലേറ്റ്, പഴങ്ങൾ, വിഭവങ്ങൾ, മൃഗങ്ങൾ, അല്ലെങ്കിൽ സ്വന്തം പേരുകൾ.</li>
-      <li>5 പേരുകൾ × 4 കാർഡ് = 20 കാർഡ്, കൂടെ ഒരു <b>ജോക്കർ</b> 🃏. ആകെ 21.</li>
-      <li>ഒരാൾ കാർഡ് കശക്കും. മറ്റ് നാല് പേരും കമിഴ്ത്തിയ കാർഡുകളിൽ നിന്ന് 4 എണ്ണം വീതം എടുക്കും. ബാക്കി 5 കാർഡ് കശക്കിയ ആൾക്ക്.</li>
-      <li>എല്ലാവരും <b>തയ്യാർ</b> അമർത്തിയാൽ ഹോസ്റ്റ് കളി തുടങ്ങും.</li>
-      <li>കശക്കിയ ആൾ ഒരു കാർഡ് അടുത്ത ആൾക്ക് പാസ് ചെയ്യും. അയാൾ വേറൊരു കാർഡ് അടുത്ത ആൾക്ക്… അങ്ങനെ വട്ടത്തിൽ.</li>
-      <li>ഒരേ പേരുള്ള <b>4 കാർഡ്</b> ആദ്യം കയ്യിൽ കിട്ടുന്നയാൾ <b>ജൂട്ട്!</b> ബട്ടൺ അമർത്തി ജയിക്കും 🎉</li>
-      <li>ജോക്കർ ആരുടെയും സെറ്റിൽ കൂടില്ല. ജോക്കർ കിട്ടിയ ഊഴത്തിൽ അത് പാസ് ചെയ്യാൻ പറ്റില്ല 🔒 — വേറൊരു കാർഡ് കൊടുക്കണം. അടുത്ത ഊഴത്തിൽ ജോക്കർ കൈമാറാം.</li>
-      <li>സമയ പരിധി കഴിഞ്ഞാൽ സിസ്റ്റം തനിയെ ഒരു കാർഡ് പാസ് ചെയ്യും ⏰</li>
-      <li>നിങ്ങളുടെ കാർഡുകൾ നിങ്ങൾക്ക് മാത്രമേ കാണാനാകൂ. എല്ലാം സെർവർ ആണ് വിതരണം ചെയ്യുന്നത്.</li>
-    </ol>
-    <button class="btn primary" data-close>മനസ്സിലായി 👍</button>
+<!-- ================= RULES ================= -->
+<div id="rules" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="rules-title">
+  <div class="panel sheet rules">
+    <h2 id="rules-title" data-t="rules_title"></h2>
+    <ol id="rules-list"></ol>
+    <button class="btn primary block" data-close><span data-t="got_it"></span></button>
   </div>
 </div>
 
-<div id="toast" class="toast"></div>
+<div id="toast" class="toast" role="status"></div>
 <div id="fx-layer" class="fx-layer"></div>
-<div class="kasavu-band bottom"></div>
-<svg class="palms" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
-  <path d="M0 120 L0 96 Q300 80 600 98 T1200 92 L1200 120Z" fill="#1a0306" opacity=".85"/>
-  <g fill="#1a0306" opacity=".8">
-    <path d="M90 100 Q96 60 92 20" stroke="#1a0306" stroke-width="5" fill="none"/>
-    <path d="M92 22 q-30 -4 -46 14 q24 -6 46 -10z M92 22 q28 -8 48 8 q-24 -2 -48 -4z M92 22 q-14 -18 -38 -16 q22 6 38 18z M92 22 q14 -20 40 -14 q-24 4 -40 16z"/>
-    <path d="M1100 100 Q1092 56 1100 14" stroke="#1a0306" stroke-width="5" fill="none"/>
-    <path d="M1100 16 q-30 -4 -46 14 q24 -6 46 -10z M1100 16 q28 -8 48 8 q-24 -2 -48 -4z M1100 16 q-14 -18 -38 -16 q22 6 38 18z M1100 16 q14 -20 40 -14 q-24 4 -40 16z"/>
-    <path d="M1010 104 Q1016 76 1012 50" stroke="#1a0306" stroke-width="4" fill="none"/>
-    <path d="M1012 52 q-22 -2 -34 10 q18 -4 34 -7z M1012 52 q20 -6 36 6 q-18 -2 -36 -3z M1012 52 q-10 -14 -28 -12 q16 4 28 14z"/>
-  </g>
-</svg>
 
 <script src="/socket.io/socket.io.js"></script>
+<script src="i18n.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
