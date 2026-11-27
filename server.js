@@ -397,6 +397,11 @@ io.on('connection', (socket) => {
     const r = rooms.get(code) || createRoom(code);
     // A player who refreshes or reconnects gets the same seat back.
     let p = token ? r.players.find((x) => x.token === token) : null;
+    if (!p && data?.rejoin) {
+      // Automatic rejoin for a seat that no longer exists: do not create a new player.
+      if (!r.players.length) rooms.delete(code);
+      return fail(cb, 'പഴയ മുറി ഇപ്പോൾ ഇല്ല');
+    }
     if (!p) {
       if (isFull(r)) return fail(cb, 'ഈ മുറി നിറഞ്ഞു (5 പേർ ഇതിനകം ഉണ്ട്)');
       if (r.phase !== 'lobby') return fail(cb, 'ഈ മുറിയിൽ കളി നടക്കുകയാണ്');

@@ -118,9 +118,9 @@
 
   // ------------------------------------------------------------ join
   const params = new URLSearchParams(location.search);
-  const saved = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
-  $('#in-name').value = localStorage.getItem('jootu:name') || '';
-  $('#in-code').value = (params.get('room') || saved?.code || '').toUpperCase();
+  // Both fields start empty. Only an invite link (?room=CODE) fills in the room code.
+  $('#in-name').value = '';
+  $('#in-code').value = (params.get('room') || '').toUpperCase();
 
   $('#btn-random').addEventListener('click', () => {
     const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -128,19 +128,19 @@
     sfx.pop();
   });
 
-  async function join(name, code, token) {
+  async function join(name, code, token, rejoin = false) {
     $('#btn-join').disabled = true;
     $('#join-error').textContent = '';
-    const res = await new Promise((r) => socket.timeout(8000).emit('join', { name, code, token }, (e, x) => r(e ? { ok: false, error: 'സെർവറിൽ എത്താനായില്ല' } : x)));
+    const res = await new Promise((r) => socket.timeout(8000).emit('join', { name, code, token, rejoin }, (e, x) => r(e ? { ok: false, error: 'സെർവറിൽ എത്താനായില്ല' } : x)));
     $('#btn-join').disabled = false;
     if (!res.ok) {
-      $('#join-error').textContent = res.error || 'ചേരാനായില്ല';
       if (token) localStorage.removeItem(SESSION_KEY);
+      if (rejoin) { history.replaceState(null, '', location.pathname); $('#in-code').value = ''; return false; }
+      $('#join-error').textContent = res.error || 'ചേരാനായില്ല';
       return false;
     }
     S.me = res.you;
     localStorage.setItem(SESSION_KEY, JSON.stringify({ code: res.code, token: res.token, name }));
-    localStorage.setItem('jootu:name', name);
     history.replaceState(null, '', `?room=${res.code}`);
     $('#chat-log').innerHTML = '';
     (res.chat || []).forEach(addChat);
@@ -159,10 +159,10 @@
   });
 
   socket.on('connect', () => {
+    // Rejoin automatically only after a refresh or reconnect while inside that same room.
     const sess = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
-    if (sess?.token && (S.me || !params.get('room') || params.get('room').toUpperCase() === sess.code)) {
-      join(sess.name, sess.code, sess.token);
-    }
+    const urlRoom = (new URLSearchParams(location.search).get('room') || '').toUpperCase();
+    if (sess?.token && urlRoom && urlRoom === sess.code) join(sess.name, sess.code, sess.token, true);
   });
   socket.on('disconnect', () => toast('കണക്ഷൻ പോയി — വീണ്ടും ബന്ധിപ്പിക്കുന്നു…'));
   socket.on('kicked', () => {
