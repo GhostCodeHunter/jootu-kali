@@ -1,0 +1,22 @@
+{
+  "name": "jootu-kali",
+  "version": "1.0.0",
+  "description": "ജൂട്ട് കളി — 5-player Kerala card game. Created by Chumi",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/game.test.js"
+  },
+  "author": "Chumi",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.22.3",
+    "socket.io": "^4.8.4"
+  },
+  "devDependencies": {
+    "socket.io-client": "^4.8.4"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
